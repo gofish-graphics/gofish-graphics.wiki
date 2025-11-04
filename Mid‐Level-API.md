@@ -49,3 +49,25 @@ derive(fn: (d: T) => U) := (mark: (d: U) => GoFishNode) => (d: T) => mark(fn(d))
 ```
 
 This is basically how the system actually works (with the exception of passing keys/ids around to keep track of things... that part isn't totally figured out yet, but is slowly taking shape!)
+
+**Creating an operator from a relation**
+
+There is probably a systematic way to lift a standard relation to an operator.
+
+For example, `Spread: (children: GoFishNode[]) => GoFish` and `spread(field): Operator<T[], T[]>`
+
+It works as follows:
+
+`spread(field) := (mark: Mark<T[]>) => (data: T[]) => Spread(For(groupBy(data, field), (d) => mark(d)))`
+
+or equivalently
+
+`spread(field) := (mark: Mark<T[]>) => (data: T[]) => Spread(For(groupBy(data, field), mark))`
+
+So in general we have
+
+`lift: (rel: (children: GoFishNode[]) => GoFish) => Operator<T[], T[]>`
+
+where
+
+`lift(rel) := (mark: Mark<T[]>) => (data: T[]) => rel(For(groupBy(data, field), mark))`
