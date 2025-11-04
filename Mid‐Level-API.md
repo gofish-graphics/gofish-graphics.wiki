@@ -1,5 +1,7 @@
 The mid-level API is built as a pipeline intended to mirror a data transformation pipeline such as the ones in tidyr and pandas/polars.
 
+This description is a little bit "PL-ish" as the mid-level API is basically constructed as a lifted, continuation-passing transformation of the low-level API.
+
 It is built on the following types:
 
 - `Mark<T> := (d: T) => GoFishNode`
