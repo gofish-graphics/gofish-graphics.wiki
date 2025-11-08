@@ -1,0 +1,31 @@
+GoFish is designed like a programming language (PL) or domain-specific language (DSL) rather than as a toolkit or library. Now those words don't mean much specifically so let me be clear about what I mean.
+
+# Hierarchical/Recursive Composition
+
+The biggest difference between GoFish and approaches taken by GoG libraries is that GoFish programs have *recursive* compositional structure. In the GoG, you typically select the chart type you want to use with a mark (like `bar`), pick some encoding channels (e.g., `x`, `y`, `fill`), maybe a coordinate system. These choices are "flat." It's sort of like picking an appetizer, entree, and dessert from a menu. While you might do something like layering or faceting, which are forms of hierarchical composition, these are bolted onto the main marks-and-channels model and typically cannot be nested. So you can't have multi-level faceting. The hierarchical composition is an afterthought.
+
+In GoFish, hierarchical composition is the *main* form of composition that we think and care about. That's not to say that marks and channels are unimportant, they're absolutely necessary, but much of the behavior and the complexity of the system arises from the composition mechanisms rather than from the objects that are being composed.
+
+This has additional downstream consequences. When you're designing something in a flat compositional structure, like the menu, you get a lot of authorial control over each object on that menu. Your entree item might be a waffle chart. You can say "labels should look like this," "the default size of a unit should be this," "the default aspect ratio should be this."
+
+When you are working with hierarchical composition, an operator like spread may be used in dozens of different ways: it's the spacing between bars in a bar chart, and between rows in a waffle chart, and as faceting between charts. As a result, simple, good-enough, predictable defaults that can be overridden are a much better fit than hand-crafting the default behavior of every aspect of a chart. For expert use, I think this is a very *good* thing. Whenever you want to override defaults or make modifications, you usually have to understand what all the default decisions were, and these can get very complex. Moreover, in the "menu" model, you have to understand these decisions for every chart type.
+
+Does that mean we need to give up all the conveniences a hand-crafted menu? No! That leads the next major point.
+
+# Extensible by Design
+
+The prototypical programming language in PL theory/design is the lambda calculus. The lambda calculus only has three primitives: variables (`x`), anonymous functions (`(x) => E`), and function calls (`E_1(E_2)`) where `E`, `E_1`, and `E_2` are expressions. For the purposes of this, you don't really need to know the details of how that works, just that the language is very, very small. But the cool thing is, from just these three primitives, we can simulate any other programming construct we want: loops, conditionals, data structures, objects, etc. The lambda calculus can be augmented with these other constructs to make the language easier to use, and to make a closer mapping to our specific domain problem, but these constructs don't add any new functionality to the language.
+
+A similar phenomenon occurs in UI framework design. HTML and SwiftUI provide basic building blocks like lists and buttons and text. But these can be combined to form new, composite components that act like built-in ones. These new components don't add any new functionality that you couldn't have in HTML or the base SwiftUI standard library, but they make it easier to design your specific UI.
+
+Charts and diagrams aren't so different from user interfaces. All of these are 2D graphics that visualize data, and thus (I believe) are governed by similar forces of design. GoFish's compositional design allows you to build your own curated menu of charts, even a version of the Grammar of Graphics, the same way you can build custom components in a UI framework.
+
+Moreover, we work carefully to ensure that every part of the language is as extensible as we can reasonably make it. Users can define new coordinate transforms, graphical operators, and marks by either composing existing things together or using our low-level APIs to create brand new ones. (Over time, we hope that extending the language using the low-level APIs becomes rarer and rarer while extensions at the high-level become more and more frequent. But I'm not sure if this is how things will go.)
+
+# Tension Between Menus and Composition
+
+The truth is that most people, especially initial users, want menus. They just want to get things done. And that makes tons of sense, and we need to cater to that. But the compositional design makes it much easier to create menus, to the point where end-users can make them themselves. And compositional design means the system can support users from their very first day to when they've spent 1000s of hours with the system in ways that a fixed menu could never provide.
+
+There will never be a complete menu that satisfies everyone. We have the GoG, yes, but Seaborn has lots of bespoke charts that people use all the time. There's a very long tail of users that have very bespoke charting needs, and yet these users exists in clumps: teams, labs, research areas, fields. And those clumps can be served by domain-specific menus or "grammars."
+
+I think it is important to recognize that 90+% of even these custom menus are really compositions of a very small core set of basic shapes and operators, the way 90+% of UIs are compositions of lists, grids, text, images, buttons, menus, etc. And even if GoFish focuses on one or two specific domains for some time, our ultimate goal is to construct this core set, the architecture that supports its construction and composition, and extensibility mechanisms for people to write their own menus, whether they are first-time users, domain-experts, or visualization researchers.
