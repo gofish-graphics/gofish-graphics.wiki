@@ -29,3 +29,11 @@ The truth is that most people, especially initial users, want menus. They just w
 There will never be a complete menu that satisfies everyone. We have the GoG, yes, but Seaborn has lots of bespoke charts that people use all the time. There's a very long tail of users that have very bespoke charting needs, and yet these users exists in clumps: teams, labs, research areas, fields. And those clumps can be served by domain-specific menus or "grammars."
 
 I think it is important to recognize that 90+% of even these custom menus are really compositions of a very small core set of basic shapes and operators, the way 90+% of UIs are compositions of lists, grids, text, images, buttons, menus, etc. And even if GoFish focuses on one or two specific domains for some time, our ultimate goal is to construct this core set, the architecture that supports its construction and composition, and extensibility mechanisms for people to write their own menus, whether they are first-time users, domain-experts, or visualization researchers.
+
+# Afford Local Reasoning
+
+The ability to reason locally about a specification/program is one of the best things we can do as language designers to make reading a program scale with program size. Some examples of this:
+
+**Favor immutable operators and language constructs.** Immutability is a great property for local reasoning, because it means that whatever contract your operator/shape/coordinate transform establishes, it can't be broken by something else later. (This is very closely related to the idea of monotonicity, where things can be added to, but never removed from. (Or other versions where you can +A but not -A.))
+
+We allow for label customization and naming to happen at each shape, operator, mark, or chart boundary (while sometimes providing short cuts that affect a whole chart). This kind of local reasoning goes hand-in-hand with building a recursively compositional system.
